@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romantic Sorry Card</title>
+  <style>
+    body {
+      background: #fef7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .envelope {
+      width: 300px;
+      height: 400px;
+      background: #800020;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 4px solid #a52a2a;
+      box-shadow: 0 6px 30px #80002033;
+      z-index:1;
+    }
+    .card {
+      width: 240px;
+      height: 340px;
+      background: #ffe4e9;
+      position: absolute;
+      left: 30px;
+      bottom: -320px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px #80002044;
+      transition: bottom 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index:2;
+    }
+    .message {
+      padding: 28px;
+      text-align: center;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      font-size: 1.25em;
+      color: #88234d;
+    }
+    .signature {
+      display: block;
+      margin-top: 40px;
+      font-size: 1.15em;
+      color: #e63956;
+      font-weight: bold;
+      font-family: 'Brush Script MT', cursive;
+    }
+    .instruction {
+      position: absolute;
+      top: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #ffe4e9;
+      font-size: 1.1em;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      background: rgba(128, 0, 32, 0.9);
+      padding: 12px 0;
+      border-radius: 10px;
+      transition: opacity 0.7s;
+      z-index:3;
+      pointer-events: none;
+    }
+    .tulips {
+      position: absolute;
+      bottom: 10px;
+      left: 15px;
+      height: 70px;
+      width: 270px;
+      z-index:2;
+      opacity: 0;
+      transition: opacity 1s;
+      pointer-events: none;
+    }
+    .show-tulips {
+      opacity: 1;
+    }
+    .fade-out {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope" id="envelope">
+    <div class="instruction" id="instruction">
+      Click anywhere on the envelope to open your message…
+    </div>
+    <svg class="tulips" id="tulips" viewBox="0 0 270 70">
+      <g>
+        <!-- Tulip 1 -->
+        <rect x="40" y="45" width="8" height="18" rx="3" fill="#22935C"/>
+        <ellipse cx="44" cy="55" rx="5" ry="8" fill="#ECA7BE"/>
+        <ellipse cx="46" cy="50" rx="3.5" ry="7" fill="#ECA7BE"/>
+      </g>
+      <g>
+        <!-- Tulip 2 -->
+        <rect x="90" y="48" width="8" height="16" rx="3" fill="#22935C"/>
+        <ellipse cx="94" cy="55" rx="5" ry="7" fill="#F6D1EE"/>
+        <ellipse cx="97" cy="49" rx="3.5" ry="6" fill="#F6D1EE"/>
+      </g>
+      <g>
+        <!-- Tulip 3 -->
+        <rect x="180" y="46" width="8" height="18" rx="3" fill="#22935C"/>
+        <ellipse cx="184" cy="56" rx="5" ry="8" fill="#F58CBF"/>
+        <ellipse cx="187" cy="52" rx="3.5" ry="7" fill="#F58CBF"/>
+      </g>
+    </svg>
+    <div class="card" id="card">
+      <p class="message">I AM REALLY SORRY 😞...<br>
+      DON'T WORRY I WILL BE THERE SOON...<br>
+      <span class="signature">Amar</span></p>
+    </div>
+  </div>
+  <script>
+    const envelope = document.getElementById('envelope');
+    const instruction = document.getElementById('instruction');
+    const tulips = document.getElementById('tulips');
+    const card = document.getElementById('card');
+    let isOpen = false;
+
+    envelope.addEventListener('click', function() {
+      if (!isOpen) {
+        instruction.classList.add('fade-out');
+        tulips.classList.add('show-tulips');
+        card.style.bottom = '30px';
+        isOpen = true;
+      }
+    });
+  </script>
+</body>
+</html>
